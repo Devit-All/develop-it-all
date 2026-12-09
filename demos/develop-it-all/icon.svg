@@ -1,13 +1,13 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
   <style>
-    .frame { stroke: #111214; }
-    .caret { fill: #2f4ef0; }
+    .tile { fill: #1d1c1a; }
+    .glyph { fill: #eeece7; }
     @media (prefers-color-scheme: dark) {
-      .frame { stroke: #eeeff1; }
-      .caret { fill: #8497ff; }
+      .tile { fill: #ece8e1; }
+      .glyph { fill: #161513; }
     }
   </style>
-  <rect class="frame" x="2.6" y="3.6" width="18.8" height="16.8" rx="4.6" stroke-width="1.8"/>
-  <path class="frame" d="M2.6 8.6h18.8" stroke-width="1.8"/>
-  <rect class="caret" x="10.9" y="11.4" width="2.2" height="6" rx="1.1"/>
+  <rect class="tile" width="32" height="32" rx="3"/>
+  <!-- A serif capital D: bracketed stem serifs and a bowl with stress on the right. -->
+  <path class="glyph" d="M8 8.2h8.1c5 0 8.4 3.2 8.4 7.8s-3.4 7.8-8.4 7.8H8v-.9l1.4-.3V9.4L8 9.1zm4.3 1.2v13.2h3.5c3.3 0 5.4-2.6 5.4-6.6s-2.1-6.6-5.4-6.6z"/>
 </svg>
