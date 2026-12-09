@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none">
+  <style>
+    .frame { stroke: #111214; }
+    .caret { fill: #2f4ef0; }
+    @media (prefers-color-scheme: dark) {
+      .frame { stroke: #eeeff1; }
+      .caret { fill: #8497ff; }
+    }
+  </style>
+  <rect class="frame" x="2.6" y="3.6" width="18.8" height="16.8" rx="4.6" stroke-width="1.8"/>
+  <path class="frame" d="M2.6 8.6h18.8" stroke-width="1.8"/>
+  <rect class="caret" x="10.9" y="11.4" width="2.2" height="6" rx="1.1"/>
+</svg>
