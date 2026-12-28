@@ -1,0 +1,29 @@
+import{a as e,d as t,f as n,g as r,h as i,i as a,l as o,m as s,o as c,p as ee,s as te,t as ne,u as re}from"./three.module.HurUe_12.js";import{n as l}from"./ScrollTrigger.BZVPcu9T.js";import{a as ie,n as u}from"./shared.C-ku_qMr.js";import{a as ae,i as d,n as f,o as p,r as oe,s as se,t as m}from"./index.astro_astro_type_script_index_0_lang.DItDIFJR.js";var h=(e,t,n)=>e+(t-e)*n,g=(e,t,n)=>Math.min(1,Math.max(0,(e-t)/(n-t))),ce=e=>e*e*(3-2*e),le=e=>e<.5?8*e**4:1-(-2*e+2)**4/2,_=(e,t)=>1-Math.exp(-e*t),ue=36,v=.07,y=2.4,de=6,b=.7,fe=`
+uniform float uBend;
+varying vec2 vUv;
+varying float vDepth;
+void main() {
+  vUv = uv;
+  vec3 p = position;
+  if (uBend > .0005) {
+    p.x = sin(position.x * uBend) / uBend;
+    p.z = (cos(position.x * uBend) - 1.) / uBend;
+  }
+  vec4 mv = modelViewMatrix * vec4(p, 1.);
+  vDepth = -mv.z;
+  gl_Position = projectionMatrix * mv;
+}`,pe=`
+uniform sampler2D uMap;
+uniform vec3 uFog;
+uniform float uNear, uFar, uFade, uRadius, uFogAmount;
+varying vec2 vUv;
+varying float vDepth;
+void main() {
+  vec2 uv = vec2(gl_FrontFacing ? vUv.x : 1. - vUv.x, 1. - vUv.y);
+  vec2 size = vec2(${f.toFixed(2)}, ${m.toFixed(2)});
+  vec2 q = abs(vUv - .5) * size - size * .5 + uRadius;
+  float d = length(max(q, 0.)) + min(max(q.x, q.y), 0.) - uRadius;
+  float shape = 1. - smoothstep(-fwidth(d), fwidth(d) * .5, d);
+  float haze = smoothstep(uNear, uFar, vDepth) * uFogAmount;
+  gl_FragColor = vec4(mix(texture2D(uMap, uv, haze * 3.2).rgb, uFog, haze * .62), shape * uFade);
+}`;async function x(x){let me=document.documentElement,S=u(x,`[data-stage]`),C=u(x,`[data-say]`),w=u(x,`[data-ring]`),T=u(x,`[data-scene-canvas]`),E=new ne({canvas:T,antialias:!0,alpha:!0});E.setPixelRatio(Math.min(devicePixelRatio,2));let D=new ee,O=new re(ue,1,.1,80),he=new c,ge=e=>{let t=new i(e);return t.flipY=!1,t.anisotropy=E.capabilities.getMaxAnisotropy(),t.needsUpdate=!0,E.initTexture(t),e.close(),t},_e={value:new a},ve={value:0},ye={value:0},be=new t(f,m,40,1),k=await Promise.all(ie(w,`img`).map(async e=>{e.complete||await new Promise(t=>e.onload=e.onerror=t);let t=await he.loadAsync(e.currentSrc);return{url:e.currentSrc,width:t.width,bitmap:t}})),A=[];for(let{bitmap:e}of k)A.push(ge(e)),await new Promise(requestAnimationFrame);let j=k.map(({url:e,width:t},n)=>{let r=A[n],i={uMap:{value:r},uFog:_e,uNear:ve,uFar:ye,uBend:{value:0},uFade:{value:0},uRadius:{value:v},uFogAmount:{value:1}},a=new o(be,new s({vertexShader:fe,fragmentShader:pe,uniforms:i,transparent:!0,side:2,depthWrite:!1}));return D.add(a),{mesh:a,uniforms:i,map:r,url:e,width:t}});await E.compileAsync(D,O);let xe=window.matchMedia(oe),M=!1,N=0,P=0,F=0,Se=()=>{let e=S.clientWidth,t=S.clientHeight;E.setSize(e,t,!1),M=xe.matches,N=M?.78:.455,P=M?-.2:-.06,F=M?.2:.5,O.aspect=e/t,O.position.z=M?18.5:h(12.2,10.9,g(O.aspect,1.3,2)),O.updateProjectionMatrix(),ve.value=O.position.z-d*.35,ye.value=O.position.z+d*1.25},Ce=()=>_e.value.setStyle(getComputedStyle(me).getPropertyValue(`--bg`).trim(),te),I=null,L=``,we=async e=>{let t=(M?S.clientWidth*.92:Math.max(S.clientWidth,S.clientHeight*f/m))*E.getPixelRatio()/1.15;if(t<=e.width||I?.panel===e)return;let n=e.url.replace(/-\d+\.webp$/,`-${t<=1440?1440:2560}.webp`);if(n===L)return;L=n;let r=await he.loadAsync(n).catch(()=>null);r&&n===L&&(I&&(I.panel.uniforms.uMap.value=I.panel.map,I.map.dispose()),I={panel:e,map:ge(r)},e.uniforms.uMap.value=I.map,G=!0)},R=ae,z=0,B=0,V=null,Te=0,Ee=0,H=0,U=0,De=window.scrollY,W=-1,Oe=0,G=!0,ke=new e,K=new n,q=new n,Ae=new n,J=new r,je=new r,Me=new r(0,1,0),Ne=e=>{let t=se(x,S);if(t>b&&!G)return;G=t<=b,B+=e;let n=B>=y?1:1-2**(-10*B/y);if(H=h(H,Te,_(e,3)),U=h(U,Ee,_(e,3)),t>.02){if(W<0){let e=Math.ceil(R/p-.15);Oe=e*p,W=(-e%j.length+j.length)%j.length,we(j[W])}R=h(R,Oe,_(e,6)),z=0}else W=-1,z=z*Math.exp(-e*2.4)+(window.scrollY-De)*4e-5,R+=e*.11+z*e*60;De=window.scrollY;let r=le(g(t,.05,b)),i=ce(g(t,.12,.62));K.setFromEuler(ke.set(N+U*.1,0,P+H*.05));let a=d*h(1.9,1,n);j.forEach(({mesh:e,uniforms:t},o)=>{let s=o*p+R-(1-n)*1.6;J.set(Math.sin(s)*a,0,Math.cos(s)*a).applyQuaternion(K),J.y+=F,q.setFromAxisAngle(Me,s).premultiply(K);let c=g(n,.14,.86);if(o===W){let n=2*Math.tan(ue*Math.PI/360)*de,i=n*O.aspect,a=M?i*.92/f:Math.max(i/f,n/m)*1.002;J.lerp(je.set(0,0,O.position.z-de),r),q.slerp(Ae,r),e.scale.setScalar(h(1,a,r)),t.uBend.value=(1-r)/d,t.uFogAmount.value=1-r,t.uRadius.value=M?v:v*(1-g(r,.7,1)),e.renderOrder=1}else J.y+=i*(J.z>0?-5:4),J.x*=1+i*.5,c*=1-g(i,.35,.95),e.scale.setScalar(1),t.uBend.value=1/d,t.uFogAmount.value=1,t.uRadius.value=v,e.renderOrder=0;e.position.copy(J),e.quaternion.copy(q),e.visible=c>.002,t.uFade.value=c}),C.style.opacity=String(1-g(t,.1,.32)),C.style.scale=String(1-.12*ce(g(t,.06,.4))),E.render(D,O)},Y=()=>{G=!0,Ne(0)};S.addEventListener(`pointerdown`,e=>{V=e.clientX,S.dataset.dragging=``}),window.addEventListener(`pointermove`,e=>{Te=e.clientX/window.innerWidth-.5,Ee=e.clientY/window.innerHeight-.5,V!==null&&(z+=(e.clientX-V)*42e-5,V=e.clientX)});let X=()=>{V=null,delete S.dataset.dragging};window.addEventListener(`pointerup`,X),window.addEventListener(`pointercancel`,X),Se(),Ce();let Z=Number(getComputedStyle(w).opacity);if((Z>0||se(x,S)>.02)&&(B=y),Y(),x.dataset.scene=`live`,Z>0){let e={duration:700,easing:`ease`};T.animate({opacity:[0,1]},e),w.animate({opacity:[Z,0]},e).onfinish=()=>w.hidden=!0}else w.hidden=!0;new ResizeObserver(()=>{Se(),Y()}).observe(S),new MutationObserver(()=>{Ce(),Y()}).observe(me,{attributeFilter:[`data-theme`]});let Q=(e,t)=>Ne(Math.min(.05,t/1e3)),$=new IntersectionObserver(([e])=>{e.isIntersecting?l.ticker.add(Q):l.ticker.remove(Q)});$.observe(S),T.addEventListener(`webglcontextlost`,()=>{$.disconnect(),l.ticker.remove(Q),w.hidden=!1,C.removeAttribute(`style`),x.dataset.scene=`still`})}export{x as startScene};
